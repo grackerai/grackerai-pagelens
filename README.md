@@ -272,20 +272,37 @@ PUBLIC_CDN_URL=https://cdn.gracker.ai/summarize.min.js npm run deploy
 
 ## Part of GrackerAI
 
-[GrackerAI](https://gracker.ai) builds generative-engine optimisation for B2B SaaS — the platform
-that helps companies get cited and recommended by AI search engines:
+[GrackerAI](https://gracker.ai) helps B2B SaaS companies get discovered, cited, and recommended by
+AI search engines — ChatGPT, Perplexity, Claude, Gemini, Microsoft Copilot and Google AI Overviews.
 
 | | |
 |---|---|
-| **Monitor** | How ChatGPT, Perplexity, Claude, Gemini, Copilot and Google AI Overviews talk about your brand |
-| **Analyze** | Where competitors get cited and you don't |
-| **Generate** | AI-optimised content that earns citations from AI engines |
-| **Scale** | AI visibility with programmatic SEO portals and automated publishing |
+| **Monitor** | Track how AI search engines mention your brand vs competitors, daily across all 6 engines |
+| **Analyze** | Identify citation gaps where competitors appear and you don't |
+| **Optimize** | Auto-generate authoritative content structured for AI citation |
+| **Scale** | Build programmatic SEO portals that compound your AI visibility over time |
 
-PageLens is the free, no-account entry point to that: the part that works from inside your own
-pages. Everything above is the paid platform — PageLens is not.
+Platform results: **60%** average visibility increase within 90 days, **3–5x** higher conversion
+from AI traffic than traditional search, first results in **4–6 weeks**.
 
-[gracker.ai](https://gracker.ai) · [Book a demo](https://gracker.ai/demo) · [Documentation](https://gracker.ai/docs)
+**PageLens is the free, no-account entry point** — the part that works from inside your own pages.
+Everything in the table above is the paid platform; PageLens is not part of it and never expires.
+
+Where the platform *monitors* those 6 engines, PageLens *sends readers to* all six plus Grok and
+Google AI Mode — eight destinations in the menu.
+
+### Get started
+
+[gracker.ai](https://gracker.ai) · [Documentation](https://gracker.ai/docs) ·
+[Free AI Visibility Audit](https://portal.gracker.ai) · [Book a demo](https://gracker.ai/demo) ·
+[Blog](https://blog.gracker.ai)
+
+### Also open source
+
+| Repository | |
+|---|---|
+| [cyber-pulse](https://github.com/grackerai/cyber-pulse) | AI-powered news monitoring and content intelligence engine |
+| **GrackerAI-PageLens** | This repo — the Summarize widget |
 
 ## Licence
 
@@ -300,3 +317,4 @@ only to label the link that opens each service; no affiliation or endorsement is
 ---
 
 Built by [GrackerAI](https://gracker.ai) — generative-engine optimisation for B2B SaaS.
+San Francisco, CA · Partnered with Nvidia, Microsoft, Cloudflare and AWS.
