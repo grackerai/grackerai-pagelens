@@ -294,7 +294,7 @@
     for (var k in DEFAULTS) o[k] = (opts && opts[k] != null && opts[k] !== '') ? String(opts[k]) : DEFAULTS[k];
 
     var host = document.createElement('div');
-    host.setAttribute('data-pagelens', '');
+    host.setAttribute('data-summarize-this-page', '');
     host.style.cssText = positionStyle(o);
 
     var flow = menuFlow(o);
@@ -412,7 +412,7 @@
     providerUrl: providerUrl,
     positionStyle: positionStyle
   };
-  root.PageLens = api;
+  root.SummarizeThisPage = api;
 
   // Auto-mount from the script tag's data-* attributes.
   var self = typeof document !== 'undefined' &&

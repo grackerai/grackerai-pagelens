@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const W = () => window.PageLens;
+const W = () => window.SummarizeThisPage;
 
 const state = {
   position: 'bottom-right',

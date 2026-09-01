@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import './summarize.js';
 
-const w = globalThis.PageLens;
+const w = globalThis.SummarizeThisPage;
 
 // prompt template + encoding
 const url = w.providerUrl('chatgpt', 'https://ex.com/a?b=1', 'Post', 'Summarize {url} ({title})');
