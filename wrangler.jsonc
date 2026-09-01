@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "grackerai-pagelens",
+  "compatibility_date": "2025-08-01",
+  // Assets-only Worker: no server code, it just serves the Astro build.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

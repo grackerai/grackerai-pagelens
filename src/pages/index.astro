@@ -1,0 +1,612 @@
+---
+import '../styles/tokens.css';
+
+const CDN = import.meta.env.PUBLIC_CDN_URL || 'https://cdn.example.com/summarize.min.js';
+const ACCENT = '#2563eb';
+
+// Keep this out of the markup: an expression inside <textarea> puts the Astro
+// compiler into raw-text mode and everything after it stops being compiled.
+const PROMPT = 'Summarize this page in a few short bullet points, then list any key numbers or dates: {url}';
+
+const POSITIONS = [
+  ['top-left', 'Top left'], ['top-center', 'Top'], ['top-right', 'Top right'],
+  ['middle-left', 'Left'], ['custom', 'Custom'], ['middle-right', 'Right'],
+  ['bottom-left', 'Bottom left'], ['bottom-center', 'Bottom'], ['bottom-right', 'Bottom right']
+];
+
+const VARIANTS = [
+  ['pill', 'Pill', 'Filled and rounded. The default.'],
+  ['circle', 'Circle', 'Icon only, 52px.'],
+  ['ghost', 'Ghost', 'Surface card, accent icon.'],
+  ['glass', 'Glass', 'Frosted, blurs the page behind.'],
+  ['square', 'Square', 'Softly rounded rectangle.'],
+  ['text', 'Text', 'No chrome, just a link.']
+];
+
+const EFFECTS = [
+  ['none', 'None', 'Still. Nothing moves.'],
+  ['trail', 'Gradient trail', 'Comet running the border.'],
+  ['radar', 'Radar sweep', 'Rotating beam with a tail.'],
+  ['glow', 'Pulsing glow', 'Halo breathing in your colours.'],
+  ['shimmer', 'Shimmer', 'Highlight sweeping the edge.'],
+  ['ring', 'Ping ring', 'Ring expanding outward, then gone.']
+];
+
+const PROVIDERS = [
+  ['chatgpt', 'ChatGPT'],
+  ['claude', 'Claude'],
+  ['aioverview', 'AI Overview'],
+  ['aimode', 'AI Mode'],
+  ['gemini', 'Gemini'],
+  ['grok', 'Grok'],
+  ['copilot', 'Copilot'],
+  ['perplexity', 'Perplexity']
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GrackerAI PageLens — put your URL inside the AI answer</title>
+    <meta
+      name="description"
+      content="A one-tag button that hands your page to ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, and Google AI Mode — with your prompt, from your URL. Built for answer-engine and generative-engine optimisation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>✦</text></svg>" />
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="nav__in">
+        <a class="wordmark" href="/">grackerai-pagelens</a>
+        <nav class="nav__links" aria-label="Sections">
+          <a href="#builder">Builder</a>
+          <a href="#why">Why it works</a>
+          <a href="#install">Install</a>
+        </nav>
+        <a class="btn btn--primary nav__cta" href="#script">Get the tag</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Desktop: pitch and builder left, the tag sticky right. Mobile: pitch, tag, builder. -->
+      <div class="shell">
+          <section class="hero">
+            <h1>Be the source AI answers from.</h1>
+            <p class="lede">
+              Your readers already ask ChatGPT, Perplexity, or Google AI Mode to summarise what they
+              are reading. Today that means copying <em>something</em> into a chat box — often a
+              competitor’s link. This button makes the shortcut yours: your URL, your prompt, one
+              script tag, no backend.
+            </p>
+            <div class="hero__acts">
+              <a class="btn btn--primary" href="#builder">Configure it</a>
+              <a class="btn btn--quiet" href="#why">How it helps AEO&nbsp;/&nbsp;GEO</a>
+            </div>
+            <p class="hero__meta">
+              7.5&nbsp;KB gzipped · shadow&#8209;DOM isolated · no requests until a reader clicks
+            </p>
+          </section>
+
+          <div class="build" id="builder">
+            <h2 class="sr-only">Build your tag</h2>
+
+            <section class="block">
+              <h3>Where it sits</h3>
+              <div class="grid-3" id="posGrid">
+                {POSITIONS.map(([value, label]) => (
+                  <button class="cell" data-pos={value} type="button">{label}</button>
+                ))}
+              </div>
+              <div class="fields" id="offsetRow">
+                <label>Edge offset <input id="offset" type="text" value="24px" /></label>
+              </div>
+              <div class="fields hidden" id="customRow">
+                <label>X <input id="posX" type="text" value="50vw" placeholder="32px · 50vw" /></label>
+                <label>Y <input id="posY" type="text" value="80vh" placeholder="32px · 80vh" /></label>
+              </div>
+            </section>
+
+            <section class="block">
+              <h3>Which engines</h3>
+              <p class="block__note">Order here is the order in the menu.</p>
+              <div class="chips">
+                {PROVIDERS.map(([key, label]) => (
+                  <label class="chip">
+                    <input type="checkbox" data-provider={key} checked={key !== 'perplexity'} />
+                    <span class="chip__mark" data-icon={key}></span>
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </section>
+
+            <section class="block">
+              <h3>Button</h3>
+              <div class="grid-3" id="variantGrid">
+                {VARIANTS.map(([value, label, note]) => (
+                  <button class="tile" data-variant={value} type="button">
+                    <span class="tile__swatch" data-preview={value}></span>
+                    <span class="tile__name">{label}</span>
+                    <span class="tile__note">{note}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section class="block">
+              <h3>Motion</h3>
+              <p class="block__note">Every tile below runs the shipped stylesheet, not a mock-up.</p>
+              <div class="grid-3" id="effectGrid">
+                {EFFECTS.map(([value, label, note]) => (
+                  <button class="tile" data-effect={value} type="button">
+                    <span class="tile__demo" data-fx-demo={value}></span>
+                    <span class="tile__name">{label}</span>
+                    <span class="tile__note">{note}</span>
+                  </button>
+                ))}
+              </div>
+              <div class="fields" id="fxRow">
+                <label class="field--stops">
+                  Colours
+                  <span class="stops">
+                    <input id="fxCount" type="number" min="1" max="6" value="2" aria-label="Number of colours" />
+                    <span id="stops"></span>
+                  </span>
+                </label>
+                <label>
+                  Thickness <output id="fxWidthOut">2px</output>
+                  <input id="fxWidth" type="range" min="1" max="8" step="1" value="2" />
+                </label>
+                <label>
+                  Cycle <output id="fxSpeedOut">3s</output>
+                  <input id="fxSpeed" type="range" min="0.4" max="8" step="0.2" value="3" />
+                </label>
+              </div>
+            </section>
+
+            <section class="block">
+              <h3>Voice</h3>
+              <div class="fields">
+                <label>Label <input id="label" type="text" value="Summarize" /></label>
+                <label>Accent <input id="accent" type="color" value={ACCENT} /></label>
+                <label>
+                  Theme
+                  <select id="theme">
+                    <option value="auto">Auto</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                  </select>
+                </label>
+                <label>
+                  Opens on
+                  <select id="openOn">
+                    <option value="hover">Hover</option>
+                    <option value="click">Click</option>
+                  </select>
+                </label>
+              </div>
+              <div class="fields">
+                <label class="field--wide">
+                  Prompt <span class="hint">{'{url}'} and {'{title}'} are substituted at click time</span>
+                  <textarea id="prompt" rows="3" set:text={PROMPT} />
+                </label>
+              </div>
+            </section>
+          </div>
+
+        <!-- The tag. Sticky from the hero all the way down the builder. -->
+        <aside class="script" id="script">
+          <div class="card">
+            <div class="card__bar">
+              <span class="card__file">index.html</span>
+              <button class="card__copy" data-copy type="button">Copy</button>
+            </div>
+            <pre class="card__code"><code id="snippet"></code></pre>
+            <div class="card__foot">
+              <label class="card__cdn">
+                Script URL
+                <input id="cdn" type="text" value={CDN} spellcheck="false" />
+              </label>
+              <p class="card__hint">
+                Paste before <code>&lt;/body&gt;</code>. The live button in the corner of this page is
+                running exactly this tag.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="why" id="why">
+        <div class="why__lead">
+          <h2>Answer engines read pages. Give them yours.</h2>
+          <p>
+            AEO and GEO both come down to one question: when a model composes an answer, whose page is
+            in front of it? Most of the work is your content’s job — structure, sources, specifics.
+            This button covers the last metre, the one where a reader leaves your page to go ask an AI.
+          </p>
+        </div>
+        <dl class="why__list">
+          <div>
+            <dt>The prompt is yours to write</dt>
+            <dd>
+              You ship the template, so you decide what the model is asked to pull out — the method,
+              the numbers, the caveats. A reader’s own three-word prompt rarely does your page justice.
+            </dd>
+          </div>
+          <div>
+            <dt>Every session opens on your URL</dt>
+            <dd>
+              ChatGPT, Claude, Perplexity, Copilot, Grok, and Google’s AI Overview and AI Mode all
+              start with your link in the box. The summary is built from your page, not from whatever
+              the reader happened to have open.
+            </dd>
+          </div>
+          <div>
+            <dt>It works on the pages you already have</dt>
+            <dd>
+              One tag, no build step, no backend, nothing to migrate. It runs inside a shadow root, so
+              it cannot inherit or leak your site’s CSS.
+            </dd>
+          </div>
+          <div class="why__caveat">
+            <dt>What it is not</dt>
+            <dd>
+              It does not rank your page and it cannot promise a citation. It removes the copy-paste
+              step between your page and the answer engine — and how far your URL travels after that is
+              still down to what is on it.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="install" id="install">
+        <div class="install__in">
+          <h2>Ship it</h2>
+          <ol class="steps">
+            <li><span>Copy the tag</span> from the panel above — it already carries your settings.</li>
+            <li><span>Paste it</span> before the closing <code>&lt;/body&gt;</code> tag of your layout.</li>
+            <li><span>Host the script</span> yourself if you’d rather not depend on someone else’s CDN.</li>
+          </ol>
+          <pre class="term"><code>npm run widget                             <span class="term__c"># minify to public/summarize.min.js</span>
+R2_BUCKET=my-bucket npm run deploy:widget  <span class="term__c"># push it to Cloudflare R2</span>
+npm run deploy                             <span class="term__c"># the site, as a Worker</span></code></pre>
+          <p class="install__note">
+            Serve the bucket through your own domain for a long cache TTL, and version the object name
+            (<code>summarize.v2.min.js</code>) instead of overwriting when you ship a breaking change —
+            embeds on other people’s sites will hold the old one for a while.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="wordmark">grackerai-pagelens</span>
+      <span>Client-side only. Nothing leaves the browser until a reader picks an engine.</span>
+    </footer>
+
+    <div class="dock">
+      <span>Your tag is ready</span>
+      <button class="btn btn--primary" data-copy type="button">Copy</button>
+    </div>
+
+    <script src="/summarize.min.js" data-manual is:inline></script>
+    <script src="/configurator.js" defer is:inline></script>
+
+    <style is:global>
+      html, body { overflow-x: clip; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--color-paper);
+        color: var(--color-ink-2);
+        font: 400 var(--text-base)/1.6 var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-style: normal;
+        font-weight: 600;
+        color: var(--color-ink);
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      p { margin: 0; }
+      a { color: inherit; }
+      code { font-family: var(--font-mono); font-size: 0.92em; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+      }
+      [id] { scroll-margin-top: 84px; }
+      :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 3px; }
+
+      /* Nav — flush, hairline-bottomed, edge-aligned */
+      .nav {
+        position: sticky; top: 0; z-index: var(--z-nav);
+        background: color-mix(in oklch, var(--color-paper) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: var(--rule-1) solid var(--color-rule);
+      }
+      .nav__in {
+        display: flex; align-items: center; gap: var(--space-lg);
+        max-width: 1220px; margin: 0 auto; padding: var(--space-sm) var(--space-lg);
+      }
+      .wordmark {
+        font: 500 var(--text-sm)/1 var(--font-mono);
+        letter-spacing: 0.02em; color: var(--color-ink); text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav__links { display: flex; gap: var(--space-lg); margin-left: auto; }
+      .nav__links a {
+        font-size: var(--text-sm); color: var(--color-ink-3); text-decoration: none;
+        white-space: nowrap; border-bottom: var(--rule-1) solid transparent; padding-bottom: 2px;
+        transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      }
+      .nav__links a:hover { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 0.6rem 1rem; border: var(--rule-1) solid transparent; border-radius: var(--radius-sm);
+        font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none;
+        cursor: pointer;
+        transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      }
+      .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+      .btn--primary:hover { background: var(--color-accent-hover); }
+      .btn--quiet { border-color: var(--color-rule-2); color: var(--color-ink); background: none; }
+      .btn--quiet:hover { border-color: var(--color-ink-3); }
+      .nav__cta { margin-left: 0; }
+
+      /* Shell — pitch + builder left, the tag sticky right */
+      .shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+        grid-template-areas: 'hero script' 'build script';
+        gap: 0 var(--space-2xl);
+        max-width: 1220px; margin: 0 auto; padding: var(--space-3xl) var(--space-lg) var(--space-3xl);
+        align-items: start;
+      }
+      .hero { grid-area: hero; min-width: 0; padding-bottom: var(--space-3xl); }
+      .build { grid-area: build; min-width: 0; }
+      .script { grid-area: script; }
+      .hero h1 { font-size: var(--text-display); font-weight: 700; letter-spacing: -0.035em; }
+      .lede {
+        max-width: 54ch; margin-top: var(--space-lg);
+        font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2);
+      }
+      .lede em { font-style: italic; }
+      .hero__acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+      .hero__meta {
+        margin-top: var(--space-lg); font: 400 var(--text-xs)/1.5 var(--font-mono);
+        letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-3);
+      }
+
+      /* Builder blocks — hairline-separated, no card nesting */
+      .block { padding: var(--space-xl) 0; border-top: var(--rule-1) solid var(--color-rule); }
+      .block h3 { font-size: var(--text-lg); }
+      .block__note { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-3); }
+      .block > .grid-3, .block > .chips, .block > .fields { margin-top: var(--space-lg); }
+
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+      .cell, .tile {
+        border: var(--rule-1) solid var(--color-rule-2); border-radius: var(--radius-sm);
+        background: var(--color-paper-2); color: var(--color-ink-2); cursor: pointer;
+        font: 400 var(--text-sm)/1.35 var(--font-body); text-align: left;
+        transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      }
+      .cell { padding: var(--space-md) var(--space-sm); text-align: center; }
+      .cell:hover, .tile:hover { border-color: var(--color-ink-3); }
+      .cell.on, .tile.on { border-color: var(--color-accent); background: var(--color-accent-soft); color: var(--color-ink); }
+      .tile { display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-md); }
+      .tile__name { font-weight: 600; color: var(--color-ink); }
+      .tile__note { font-size: var(--text-xs); color: var(--color-ink-3); }
+      .tile__demo { display: flex; align-items: center; height: 60px; margin-bottom: var(--space-2xs); }
+      /* Schematic swatches — the corner button is the real preview. */
+      .tile__swatch {
+        width: 46px; height: 22px; margin-bottom: var(--space-xs);
+        border-radius: 999px; background: var(--color-accent);
+      }
+      [data-preview='circle'] { width: 22px; border-radius: 50%; }
+      [data-preview='ghost'], [data-preview='square'] {
+        background: var(--color-paper); border: var(--rule-1) solid var(--color-rule-2);
+      }
+      [data-preview='square'] { border-radius: var(--radius-sm); }
+      [data-preview='glass'] { background: var(--color-paper-3); border: var(--rule-1) solid var(--color-rule-2); }
+      [data-preview='text'] {
+        background: none; border-radius: 0; height: 20px;
+        border-bottom: 2px solid var(--color-accent);
+      }
+
+      .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+      .chip {
+        display: flex; flex-direction: row; align-items: center; gap: var(--space-xs);
+        padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+        border: var(--rule-1) solid var(--color-rule-2); border-radius: var(--radius-sm);
+        background: var(--color-paper-2); font-size: var(--text-sm); color: var(--color-ink);
+        cursor: pointer; white-space: nowrap;
+      }
+      .chip:has(input:checked) { border-color: var(--color-accent); background: var(--color-accent-soft); }
+      .chip input { width: auto; accent-color: var(--color-accent); }
+      .chip__mark { display: flex; }
+      .chip__mark .ico { width: 15px; height: 15px; }
+
+      .fields { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
+      .fields.hidden, .hidden { display: none; }
+      label {
+        display: flex; flex-direction: column; gap: var(--space-2xs);
+        font: 400 var(--text-xs)/1.4 var(--font-mono);
+        letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-ink-3);
+      }
+      .field--wide { flex: 1 1 100%; }
+      .field--stops { flex: 1 1 auto; }
+      .hint { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: var(--text-xs); }
+      input, select, textarea {
+        width: 100%; padding: 0.5rem 0.6rem;
+        border: var(--rule-1) solid var(--color-rule-2); border-radius: var(--radius-sm);
+        background: var(--color-paper); color: var(--color-ink);
+        font: 400 var(--text-sm)/1.4 var(--font-body); text-transform: none; letter-spacing: 0;
+        transition: border-color var(--dur-short) var(--ease-out);
+      }
+      input:hover, select:hover, textarea:hover { border-color: var(--color-ink-3); }
+      textarea { font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.6; resize: vertical; }
+      input[type='color'] { width: 56px; height: 36px; padding: 3px; }
+      input[type='range'] { width: 132px; padding: 0; border: 0; background: none; accent-color: var(--color-accent); }
+      output { font: 500 var(--text-sm)/1 var(--font-mono); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+      .stops { display: flex; align-items: center; gap: var(--space-xs); }
+      .stops #stops { display: flex; gap: var(--space-xs); }
+      .stops input[type='number'] { width: 56px; }
+      .stops input[type='color'] { width: 38px; }
+
+      /* The tag — the one dark band, sticky beside the builder */
+      .script { position: sticky; top: 72px; min-width: 0; }
+      .script > .card { max-height: calc(100vh - 96px); overflow-y: auto; }
+      .card {
+        border: var(--rule-1) solid var(--color-graphite-rule); border-radius: var(--radius-md);
+        background: var(--color-graphite); overflow: hidden;
+      }
+      .card__bar {
+        display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
+        padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+        border-bottom: var(--rule-1) solid var(--color-graphite-rule);
+      }
+      .card__file {
+        font: 400 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--color-graphite-ink-2);
+      }
+      .card__copy {
+        padding: 0.35rem 0.7rem; border: var(--rule-1) solid var(--color-graphite-rule);
+        border-radius: var(--radius-sm); background: var(--color-graphite-2);
+        color: var(--color-graphite-ink); font: 500 var(--text-xs)/1 var(--font-mono);
+        letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+        transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      }
+      .card__copy:hover { border-color: var(--color-accent); color: var(--color-accent-ink); }
+      .card__code {
+        margin: 0; padding: var(--space-md); overflow-x: auto;
+        font: 400 var(--text-xs)/1.75 var(--font-mono); color: var(--color-graphite-ink);
+        white-space: pre; tab-size: 2;
+      }
+      .card__code .t-attr { color: var(--color-accent); }
+      .card__code .t-str { color: var(--color-code-string); }
+      .card__code .t-punc { color: var(--color-graphite-ink-2); }
+      .card__foot { padding: var(--space-md); border-top: var(--rule-1) solid var(--color-graphite-rule); }
+      .card__cdn { color: var(--color-graphite-ink-2); }
+      .card__cdn input {
+        background: var(--color-graphite-2); border-color: var(--color-graphite-rule);
+        color: var(--color-graphite-ink); font-family: var(--font-mono); font-size: var(--text-xs);
+      }
+      .card__cdn input:hover { border-color: var(--color-accent); }
+      .card__hint {
+        margin-top: var(--space-sm); font-size: var(--text-xs); line-height: 1.55;
+        color: var(--color-graphite-ink-2);
+      }
+      .card__hint code { color: var(--color-graphite-ink); }
+
+      /* Why — asymmetric: a wide lead, then a definition list, never three equal tiles */
+      .why {
+        display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl);
+        max-width: 1220px; margin: 0 auto; padding: var(--space-3xl) var(--space-lg);
+        border-top: var(--rule-1) solid var(--color-rule);
+      }
+      .why h2 { font-size: var(--text-2xl); }
+      .why__lead p { margin-top: var(--space-md); max-width: 42ch; color: var(--color-ink-2); }
+      .why__list { margin: 0; display: grid; gap: var(--space-lg); }
+      .why__list > div { padding-top: var(--space-lg); border-top: var(--rule-1) solid var(--color-rule); }
+      .why__list > div:first-child { padding-top: 0; border-top: 0; }
+      .why__list dt {
+        font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink);
+        letter-spacing: -0.015em;
+      }
+      .why__list dd { margin: var(--space-xs) 0 0; max-width: 58ch; }
+      .why__caveat dt { color: var(--color-ink-3); }
+      .why__caveat dd { color: var(--color-ink-3); }
+
+      /* Install — the closing dark beat */
+      .install { background: var(--color-graphite); color: var(--color-graphite-ink-2); }
+      .install__in { max-width: 1220px; margin: 0 auto; padding: var(--space-3xl) var(--space-lg); }
+      .install h2 { color: var(--color-graphite-ink); font-size: var(--text-2xl); }
+      .steps {
+        margin: var(--space-lg) 0 0; padding: 0; list-style: none; counter-reset: step;
+        display: grid; gap: var(--space-sm); max-width: 62ch;
+      }
+      .steps li { counter-increment: step; padding-left: 2.4rem; position: relative; }
+      .steps li::before {
+        content: counter(step); position: absolute; left: 0; top: 0.1rem;
+        font: 500 var(--text-xs)/1.6 var(--font-mono); color: var(--color-accent);
+      }
+      .steps span { color: var(--color-graphite-ink); font-weight: 500; }
+      .term {
+        margin: var(--space-xl) 0 0; padding: var(--space-md); overflow-x: auto;
+        border: var(--rule-1) solid var(--color-graphite-rule); border-radius: var(--radius-md);
+        background: color-mix(in oklch, var(--color-graphite) 70%, black);
+        font: 400 var(--text-xs)/1.9 var(--font-mono); color: var(--color-graphite-ink);
+      }
+      .term__c { color: var(--color-graphite-ink-2); }
+      .install__note { margin-top: var(--space-lg); max-width: 62ch; font-size: var(--text-sm); }
+      .install__note code { color: var(--color-graphite-ink); }
+
+      /* Footer — inline single line */
+      .foot {
+        display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl);
+        max-width: 1220px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+        font-size: var(--text-sm); color: var(--color-ink-3);
+      }
+
+      /* Mobile: the tag scrolls away, so keep one copy affordance pinned */
+      .dock { display: none; }
+
+      @media (max-width: 1024px) {
+        .shell {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: 'hero' 'script' 'build';
+          gap: var(--space-xl); padding-top: var(--space-2xl);
+        }
+        .script { position: static; }
+        .script > .card { max-height: none; }
+        .hero { padding-bottom: 0; }
+        .why { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+        .nav__links { display: none; }
+        /* The tag scrolls away down here, so keep one copy affordance pinned.
+           Button sits left — the live demo button owns the bottom-right corner. */
+        .dock {
+          position: sticky; bottom: 0; z-index: var(--z-sticky);
+          display: flex; flex-direction: row-reverse; justify-content: flex-end;
+          align-items: center; gap: var(--space-md);
+          padding: var(--space-sm) var(--space-lg);
+          background: color-mix(in oklch, var(--color-paper) 92%, transparent);
+          backdrop-filter: blur(8px);
+          border-top: var(--rule-1) solid var(--color-rule);
+          font: 400 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.05em;
+          text-transform: uppercase; color: var(--color-ink-3);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        /* The position picker stays a 3x3 map — it means nothing in two columns.
+           Labels shrink instead, so none of them wraps to a second line. */
+        #posGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        #posGrid .cell { padding: var(--space-sm) var(--space-2xs); font-size: var(--text-xs); }
+        .fields { gap: var(--space-sm); }
+        input[type='range'] { width: 108px; }
+        .dock span { display: none; }
+        .wordmark { font-size: var(--text-xs); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </body>
+</html>

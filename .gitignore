@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+public/summarize.min.js
+.wrangler/
+.env*
+.gstack/
+.claude/settings.local.json
