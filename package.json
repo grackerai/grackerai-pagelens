@@ -1,6 +1,6 @@
 {
   "name": "grackerai-pagelens",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,10 +10,10 @@
     "preview": "astro preview",
     "test": "node widget/test.mjs",
     "deploy": "npm run build && wrangler deploy",
-    "deploy:widget": "npm run widget && wrangler r2 object put $R2_BUCKET/summarize.min.js --file public/summarize.min.js --content-type application/javascript --cache-control \"public, max-age=300, s-maxage=86400\" --remote"
+    "deploy:widget": "npm run widget && wrangler r2 object put $R2_BUCKET/summarize.min.js --file public/summarize.min.js --content-type application/javascript --cache-control \"public, max-age=300, s-maxage=86400\" --remote && wrangler r2 object put $R2_BUCKET/summarize.v1.min.js --file public/summarize.min.js --content-type application/javascript --cache-control \"public, max-age=300, s-maxage=86400\" --remote"
   },
   "devDependencies": {
-    "astro": "^5.13.0",
+    "astro": "^7.2.10",
     "esbuild": "^0.25.0",
     "wrangler": "^4.30.0"
   }

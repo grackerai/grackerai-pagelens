@@ -218,12 +218,24 @@ Two things to keep in mind when you do:
 
 ### Pinning a version
 
-`https://cdn.gracker.ai/summarize.min.js` always serves the current build. It is cached for 5
-minutes in the browser and 24 hours at the edge, so an update reaches your pages on its own — good
-for fixes, but it does mean you are tracking the latest release.
+Two URLs, depending on how much churn you want:
 
-If you would rather decide when to move, self-host a copy you control, or pin to a versioned object
-name and update it deliberately.
+| URL | Gets |
+| --- | --- |
+| `https://cdn.gracker.ai/summarize.min.js` | The latest build, across major versions |
+| `https://cdn.gracker.ai/summarize.v1.min.js` | The latest `1.x` — fixes, never a breaking change |
+
+```html
+<!-- pinned to 1.x -->
+<script src="https://cdn.gracker.ai/summarize.v1.min.js" defer></script>
+```
+
+Both are cached 5 minutes in the browser and 24 hours at the edge, so fixes
+reach your pages on their own within about a day. Neither is frozen — if you
+need a build that never changes under you, self-host a copy from a tagged
+release.
+
+Breaking changes go to a new major (`summarize.v2.min.js`); `v1` keeps working.
 
 ## Develop
 
