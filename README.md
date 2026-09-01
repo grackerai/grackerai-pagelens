@@ -13,6 +13,12 @@ Perplexity or Google AI Mode already asking about *your* page, with *your* promp
 
 That's the whole install. Paste it before `</body>` and it works on every page of your site.
 
+<p align="center">
+  <img src="docs/preview.png" alt="A blog page with a blue Summarize button floating in the lower-left corner" width="880">
+</p>
+
+<p align="center"><sub>The <code>pill</code> variant, <code>data-position="bottom-left"</code>. Hovering opens the engine menu.</sub></p>
+
 ---
 
 ## Contents
