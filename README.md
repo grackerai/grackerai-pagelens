@@ -2,10 +2,10 @@
 
 **One script tag. A floating _Summarize_ button on every page. Your URL, inside the answer.**
 
-Readers already summarise your pages with an AI — today that means copying something into a chat
-box. PageLens removes the copy-paste step: they hover the button, pick an engine, and land in
-ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity or Google AI Mode already asking about *your*
-page, with *your* prompt.
+AI engines don't rank links — they recommend trusted sources. Your readers already summarise your
+pages with an AI, and today that means copying something into a chat box. PageLens removes that
+step: they hover the button, pick an engine, and land in ChatGPT, Claude, Gemini, Grok, Copilot,
+Perplexity or Google AI Mode already asking about *your* page, with *your* prompt.
 
 ```html
 <script src="https://cdn.gracker.ai/summarize.min.js" defer></script>
@@ -17,17 +17,21 @@ That's the whole install. Paste it before `</body>` and it works on every page o
 
 ## Contents
 
-- [Why](#why) · [Free, and it stays free](#free-and-it-stays-free) · [Install](#install)
+- [Why it matters](#why-it-matters) · [Free, and it stays free](#free-and-it-stays-free) · [Install](#install)
 - [Options](#options) · [Button styles](#button-styles) · [Motion effects](#motion-effects)
 - [JavaScript API](#javascript-api) · [How it works](#how-it-works) · [Privacy](#privacy)
-- [Develop](#develop) · [Deploy](#deploy) · [Caveats](#caveats) · [Licence](#licence)
+- [Self-hosting](#self-hosting) · [Develop](#develop) · [Deploy](#deploy)
+- [Caveats](#caveats) · [Part of GrackerAI](#part-of-grackerai) · [Licence](#licence)
 
 ---
 
-## Why
+## Why it matters
 
-This is answer-engine and generative-engine optimisation (AEO/GEO), done from the one place you
-actually control: your own page.
+40% of B2B buyers now use AI assistants to research solutions. AI engines don't rank links — they
+recommend trusted sources. If an AI can't find you, your customers won't either.
+
+This is generative-engine and answer-engine optimisation (GEO/AEO), done from the one place you
+fully control: your own page.
 
 |  | |
 |---|---|
@@ -45,9 +49,10 @@ PageLens is not plan-gated. It is not metered, not seat-limited, and not tied to
 subscription — use it on as many pages and as many sites as you like, forever, including after a
 GrackerAI plan ends.
 
-Inside GrackerAI it appears under **Brand → Connectors** as the `summarize-widget` connector, where
-a visual builder generates the tag for you. You do not need an account to use it — the snippet above
-works on its own.
+> Your monitoring stops when the plan does. Your AI visibility doesn't have to.
+
+You do not need an account: the snippet above works on its own. GrackerAI customers also get a
+visual builder for the tag in the dashboard.
 
 ## Install
 
@@ -190,6 +195,30 @@ use `data-manual`.
   navigation to that provider, carrying only the prompt and your URL.
 - The widget fetches nothing at runtime; the only request is the one `<script>` tag itself.
 
+## Self-hosting
+
+You do not have to load the widget from `cdn.gracker.ai`. Build it and serve it yourself:
+
+```bash
+npm install && npm run widget    # -> public/summarize.min.js, ~7.7 KB gzipped
+```
+
+Two things to keep in mind when you do:
+
+- **Keep `summarize` in the filename.** Auto-mount finds its own tag via `document.currentScript`,
+  falling back to `script[src*="summarize"]`. Rename it to something else and the plain tag stops
+  mounting — use `data-manual` if you need a different name.
+- **Serve it with a long cache TTL** from a CDN or a custom domain, not from your app server.
+
+### Pinning a version
+
+`https://cdn.gracker.ai/summarize.min.js` always serves the current build. It is cached for 5
+minutes in the browser and 24 hours at the edge, so an update reaches your pages on its own — good
+for fixes, but it does mean you are tracking the latest release.
+
+If you would rather decide when to move, self-host a copy you control, or pin to a versioned object
+name and update it deliberately.
+
 ## Develop
 
 ```bash
@@ -241,6 +270,23 @@ PUBLIC_CDN_URL=https://cdn.gracker.ai/summarize.min.js npm run deploy
 - **The page must be publicly reachable** for an engine to read it. Staging and gated pages will not
   work.
 
+## Part of GrackerAI
+
+[GrackerAI](https://gracker.ai) builds generative-engine optimisation for B2B SaaS — the platform
+that helps companies get cited and recommended by AI search engines:
+
+| | |
+|---|---|
+| **Monitor** | How ChatGPT, Perplexity, Claude, Gemini, Copilot and Google AI Overviews talk about your brand |
+| **Analyze** | Where competitors get cited and you don't |
+| **Generate** | AI-optimised content that earns citations from AI engines |
+| **Scale** | AI visibility with programmatic SEO portals and automated publishing |
+
+PageLens is the free, no-account entry point to that: the part that works from inside your own
+pages. Everything above is the paid platform — PageLens is not.
+
+[gracker.ai](https://gracker.ai) · [Book a demo](https://gracker.ai/demo) · [Documentation](https://gracker.ai/docs)
+
 ## Licence
 
 Not licensed for reuse yet — the source is public to read, but no open-source licence has been
@@ -253,4 +299,4 @@ only to label the link that opens each service; no affiliation or endorsement is
 
 ---
 
-Built by [GrackerAI](https://gracker.ai).
+Built by [GrackerAI](https://gracker.ai) — generative-engine optimisation for B2B SaaS.
