@@ -3,7 +3,7 @@
 ## @lobehub/icons-static-svg
 
 The provider brand marks inlined in `widget/summarize.js` (ChatGPT, Claude,
-Gemini, Google, Grok, Copilot, Perplexity) are SVG path data taken from
+Gemini, Google, Grok, Copilot, Bing, Perplexity) are SVG path data taken from
 [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons), used under the
 MIT License:
 
