@@ -88,7 +88,7 @@ Only set what you want to change — anything you omit uses the default below.
 | `data-position` | `bottom-right` | `top-left`, `top-center`, `top-right`, `middle-left`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right` |
 | `data-offset` | `24px` | Distance from the screen edges, for preset positions |
 | `data-x` / `data-y` | — | Custom position, any CSS length. Set **both** to override `data-position` |
-| `data-providers` | all but Perplexity | Comma-separated, in menu order: `chatgpt`, `claude`, `aioverview`, `aimode`, `gemini`, `grok`, `copilot`, `perplexity` |
+| `data-providers` | all but Perplexity | Comma-separated, in menu order: `chatgpt`, `claude`, `aioverview`, `aimode`, `gemini`, `grok`, `copilot`, `bingaimode`, `perplexity` |
 | `data-label` | `Summarize` | Button text. Kept as the `aria-label` when `circle` hides it |
 | `data-prompt` | see below | Sent to the engine. `{url}` and `{title}` are substituted |
 | `data-accent` | `#2563eb` | Button colour |

@@ -25,6 +25,7 @@
     aimode: '<defs><linearGradient id="stp-aimode" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop stop-color="#4285F4"/><stop offset=".5" stop-color="#EA4335"/><stop offset="1" stop-color="#FBBC05"/></linearGradient></defs><path fill="url(#stp-aimode)" d="' + STAR + '"/>',
     grok: '<path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/>',
     copilot: '<path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"/>',
+    bingaimode: '<path d="M11.97 7.569a.92.92 0 00-.805.863c-.013.195-.01.209.43 1.347 1 2.59 1.242 3.214 1.283 3.302.099.213.237.413.41.592.134.138.222.212.37.311.26.176.39.224 1.405.527.989.295 1.529.49 1.994.723.603.302 1.024.644 1.29 1.051.191.292.36.815.434 1.342.029.206.029.661 0 .847a2.491 2.491 0 01-.376 1.026c-.1.151-.065.126.081-.058.415-.52.838-1.408 1.054-2.213a6.728 6.728 0 00.102-3.012 6.626 6.626 0 00-3.291-4.53 104.157 104.157 0 00-1.322-.698l-.254-.133a737.941 737.941 0 01-1.575-.827c-.548-.29-.78-.406-.846-.426a1.376 1.376 0 00-.29-.045l-.093.01z" fill="url(#stp-bing-0)"/><path d="M13.164 17.24a4.385 4.385 0 00-.202.125 511.45 511.45 0 00-1.795 1.115 163.087 163.087 0 01-.989.614l-.463.288a99.198 99.198 0 01-1.502.941c-.326.2-.704.334-1.09.387-.18.024-.52.024-.7 0a2.807 2.807 0 01-1.318-.538 3.665 3.665 0 01-.543-.545 2.837 2.837 0 01-.506-1.141 2.161 2.161 0 00-.041-.182c-.008-.008.006.138.032.33.027.199.085.487.147.733.482 1.907 1.85 3.457 3.705 4.195a6.31 6.31 0 001.658.412c.22.025.844.035 1.074.017 1.054-.08 1.972-.393 2.913-.992a325.28 325.28 0 01.937-.596l.384-.244.684-.435.234-.149.009-.005.025-.017.013-.007.172-.11.597-.38c.76-.481.987-.65 1.34-.998.148-.146.37-.394.381-.425.002-.007.042-.068.088-.136a2.49 2.49 0 00.373-1.023 4.181 4.181 0 000-.847 4.336 4.336 0 00-.318-1.137c-.224-.472-.7-.9-1.383-1.245a2.972 2.972 0 00-.406-.181c-.01 0-.646.392-1.413.87a7089.171 7089.171 0 00-1.658 1.031l-.439.274z" fill="url(#stp-bing-1)" fill-rule="nonzero"/><path d="M4.003 14.946l.004 3.33.042.193c.134.604.366 1.04.77 1.445a2.701 2.701 0 001.955.814c.536 0 1-.135 1.479-.43l.703-.435.556-.346V8.003c0-2.306-.004-3.675-.012-3.782a2.734 2.734 0 00-.797-1.765c-.145-.144-.268-.24-.637-.496A1780.102 1780.102 0 015.762.362C5.406.115 5.38.098 5.271.059a.943.943 0 00-1.254.696C4.003.818 4 1.659 4 6.223v5.394H4l.003 3.329z" fill="url(#stp-bing-2)" fill-rule="nonzero"/><defs><radialGradient cx="93.717%" cy="77.818%" fx="93.717%" fy="77.818%" gradientTransform="scale(-1 -.7146) rotate(49.288 2.035 -2.198)" id="stp-bing-0" r="143.691%"><stop offset="0%" stop-color="#00CACC"/><stop offset="100%" stop-color="#048FCE"/></radialGradient><radialGradient cx="13.893%" cy="71.448%" fx="13.893%" fy="71.448%" gradientTransform="scale(.6042 1) rotate(-23.34 .184 .494)" id="stp-bing-1" r="149.21%"><stop offset="0%" stop-color="#00BBEC"/><stop offset="100%" stop-color="#2756A9"/></radialGradient><linearGradient id="stp-bing-2" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#00BBEC"/><stop offset="100%" stop-color="#2756A9"/></linearGradient></defs>',
     perplexity: '<path fill="#22B8CD" d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"/>'
   };
 
@@ -68,6 +69,11 @@
       icon: ICONS.copilot,
       url: function (q) { return 'https://copilot.microsoft.com/?q=' + q; }
     },
+    bingaimode: {
+      name: 'Bing AI Mode',
+      icon: ICONS.bingaimode,
+      url: function (q) { return 'https://www.bing.com/copilotsearch?q=' + q; }
+    },
     perplexity: {
       name: 'Perplexity',
       icon: ICONS.perplexity,
@@ -75,7 +81,7 @@
     }
   };
 
-  var ORDER = ['chatgpt', 'claude', 'aioverview', 'aimode', 'gemini', 'grok', 'copilot', 'perplexity'];
+  var ORDER = ['chatgpt', 'claude', 'aioverview', 'aimode', 'gemini', 'grok', 'copilot', 'bingaimode', 'perplexity'];
 
   // anchor -> [css for the container, menu stack direction, menu alignment]
   var POSITIONS = {
@@ -248,12 +254,15 @@
     '.wrap[data-align="end"] .menu{right:0}',
     '.wrap[data-align="center"] .menu{left:50%;transform:translate(-50%,4px)}',
     '.wrap[data-open="1"][data-align="center"] .menu{transform:translateX(-50%)}',
-    '.wrap[data-side] .menu{top:0;bottom:auto;margin:0}',
+    '.wrap[data-side] .menu,.wrap[data-side][data-open="1"] .menu{top:50%;bottom:auto;margin:0;transform:translateY(-50%)}',
     '.wrap[data-side="left"] .menu{left:100%;right:auto;margin-left:6px}',
     '.wrap[data-side="right"] .menu{right:100%;left:auto;margin-right:6px}',
     '.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;',
     'text-decoration:none;color:var(--fg);font-size:13.5px;font-weight:500;white-space:nowrap;cursor:pointer}',
     '.item:hover,.item:focus-visible{background:var(--hover);outline:none}',
+    '.credit{display:block;margin-top:4px;padding:7px 10px 3px;border-top:1px solid var(--line);font-size:11px;',
+    'font-weight:500;color:var(--fg);opacity:.6;text-decoration:none;white-space:nowrap}',
+    '.credit:hover,.credit:focus-visible{opacity:1;text-decoration:underline;outline:none}',
     '.ico{width:18px;height:18px;flex:none;display:block}',
     // Motion effects, stackable on any variant. The band sits outside the button
     // and is masked hollow, so any gradient can ride it without covering the
@@ -354,6 +363,15 @@
       function setHref() { a.href = providerUrl(key, location.href, document.title, o.prompt); }
       menu.appendChild(a);
     });
+
+    var credit = document.createElement('a');
+    credit.className = 'credit';
+    credit.setAttribute('role', 'menuitem');
+    credit.target = '_blank';
+    credit.rel = 'noopener';
+    credit.href = 'https://gracker.ai/?utm_source=pagelens&utm_medium=widget&utm_campaign=' + encodeURIComponent(location.hostname);
+    credit.textContent = 'AI visibility by GrackerAI';
+    menu.appendChild(credit);
 
     wrap.appendChild(btn);
     wrap.appendChild(menu);
